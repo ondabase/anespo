@@ -1,0 +1,25 @@
+# deps
+node_modules/
+
+# testing
+coverage/
+
+# caches
+.cache/
+.turbo/
+
+# builds
+dist/
+build/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# misc
+.DS_Store
+.local/
