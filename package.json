@@ -1,5 +1,6 @@
 {
   "name": "anespo",
+  "type": "module",
   "private": true,
   "devEngines": {
     "runtime": {
@@ -13,5 +14,22 @@
       "onFail": "download"
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "scripts": {
+    "lint": "pnpm lint:root && pnpm -r lint",
+    "lint:root": "eslint . --max-warnings=0",
+    "lint:mobile": "pnpm --filter @anespo/mobile lint",
+    "lint:fix": "eslint . --fix && pnpm -r lint:fix",
+    "typecheck": "pnpm typecheck:root && pnpm -r typecheck",
+    "typecheck:root": "tsc -p tsconfig.json",
+    "typecheck:mobile": "pnpm --filter @anespo/mobile typecheck",
+    "check": "pnpm typecheck && pnpm lint",
+    "check:mobile": "pnpm --filter @anespo/mobile check",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@anespo/eslint": "workspace:*",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3"
+  }
 }

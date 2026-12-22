@@ -15,7 +15,7 @@ This app is part of a pnpm monorepo (see the root `AGENTS.md`). Use pnpm only â€
 ```bash
 pnpm expo install <package>  # ALWAYS use instead of `pnpm add` â€” resolves SDK-compatible versions
 pnpm expo start              # start the dev server
-pnpm lint                    # lint (ESLint, antfu config)
+pnpm lint                    # lint (ESLint: shared antfu config + Expo rules)
 pnpm lint:fix                # auto-fix lint/format issues
 pnpm typecheck               # generate Expo Router types, then tsc --noEmit
 pnpm check                   # typecheck + lint
