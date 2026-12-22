@@ -1,12 +1,22 @@
 # Anespo
 
+## Structure
+
+pnpm monorepo. Workspace packages are declared in `pnpm-workspace.yaml`.
+
+- `apps/mobile/` (`@anespo/mobile`): Expo / React Native app.
+- `packages/`: shared libraries (empty for now).
+- `tools/eslint/` (`@anespo/eslint`): shared ESLint config (`@anespo/eslint/base`, built on `@antfu/eslint-config`). Every package's `eslint.config.mjs` extends it.
+- Root `eslint.config.mjs` and `tsconfig.json` cover only root files and `tools/`; `apps/` and `packages/` are excluded because each package has its own configs.
+
 ## Rules
 
 - Use **pnpm only**. Never use npm, yarn, bun, or `npx`; use `pnpm exec` / `pnpm dlx` instead.
 - Run `pnpm install` from the repo root. There is one lockfile (`pnpm-lock.yaml`) and one `pnpm-workspace.yaml`, both at the root. Never create them inside an app.
-- Target a single package with `pnpm --filter <name> <command>` (e.g. `pnpm --filter @anespo/mobile add zod`).
+- Target a single package with `pnpm --filter <name> <command>`. For Expo apps, add dependencies with `pnpm --filter @anespo/mobile exec expo install <pkg>`, never `pnpm add`.
 - App- and package-specific instructions live in that folder's `AGENTS.md`; read it before working there.
-- Run `pnpm check` (typecheck + lint) before declaring a task done.
+- Run `pnpm check` (typecheck + lint) before declaring a task done. It also regenerates Expo Router types in `apps/mobile/.expo/types/`.
+- Per-app shortcuts: `pnpm check:mobile`, `pnpm typecheck:mobile`, `pnpm lint:mobile`.
 
 ## Git
 

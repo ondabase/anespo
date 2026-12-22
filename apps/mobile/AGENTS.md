@@ -10,11 +10,13 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-This app is part of a pnpm monorepo (see the root `AGENTS.md`). Use pnpm only — never `npx`, npm, yarn, or bun. Run these from `apps/mobile/`:
+This app is part of a pnpm monorepo (see the root `AGENTS.md`). Use pnpm only — never `npx`, npm, yarn, or bun. Run these from `apps/mobile/`, or from the repo root with `pnpm --filter @anespo/mobile <script>` (`exec expo ...` for Expo CLI commands):
 
 ```bash
 pnpm expo install <package>  # ALWAYS use instead of `pnpm add` — resolves SDK-compatible versions
 pnpm expo start              # start the dev server
+pnpm ios / pnpm android      # build and run a development build locally
+pnpm web                     # start the dev server for web
 pnpm lint                    # lint (ESLint: shared antfu config + Expo rules)
 pnpm lint:fix                # auto-fix lint/format issues
 pnpm typecheck               # generate Expo Router types, then tsc --noEmit
