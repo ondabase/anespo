@@ -17,6 +17,15 @@
       "mode": "auto"
     }
   ],
+  // Tailwind IntelliSense (NativeWind: https://www.nativewind.dev/v5/getting-started/editor-setup)
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "headerClassName"
+  ],
   "tailwindCSS.classFunctions": [
     "cn",
     "cva"
@@ -32,6 +41,7 @@
     "markdown",
     "yaml",
     "toml",
-    "css"
+    "css",
+    "tailwindcss"
   ]
 }

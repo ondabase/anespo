@@ -33,6 +33,15 @@ Run `pnpm check` before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## Styling
+
+- Style with **NativeWind v5** (Tailwind CSS v4) `className` props. Docs: https://www.nativewind.dev/v5/llms-full.txt — v5 differs from v4; don't rely on memory.
+- Theme and tokens live in `src/global.css` (`@theme`), not a `tailwind.config.js`. It is imported once in `src/app/_layout.tsx`.
+- Keep the split Tailwind imports in `global.css`; a single `@import "tailwindcss"` lets React Native Web defaults override utilities.
+- Text color doesn't cascade from `View` to `Text`; put text classes on the `Text` itself.
+- `nativewind` and `react-native-css` are pinned to an exact RC pair, and `lightningcss` is pinned to 1.30.1 in the root `pnpm-workspace.yaml` overrides (newer versions fail to deserialize `global.css`). Upgrade them together and re-verify with `pnpm expo start --clear`.
+- `nativewind-env.d.ts` is generated; don't edit it.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `pnpm dlx eas-cli@latest <command>`; substitute that for bare `eas` in docs examples.

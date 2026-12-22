@@ -6,3 +6,8 @@ packages:
   - "apps/*"
   - "tools/*"
   - "packages/*"
+
+overrides:
+  # NativeWind (react-native-css) fails to deserialize global.css with newer
+  # lightningcss versions (1.33 confirmed broken). Pin per the NativeWind v5 docs.
+  lightningcss: 1.30.1
