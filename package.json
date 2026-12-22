@@ -19,12 +19,15 @@
     "lint": "pnpm lint:root && pnpm -r lint",
     "lint:root": "eslint . --max-warnings=0",
     "lint:mobile": "pnpm --filter @anespo/mobile lint",
+    "lint:web": "pnpm --filter @anespo/web lint",
     "lint:fix": "eslint . --fix && pnpm -r lint:fix",
     "typecheck": "pnpm typecheck:root && pnpm -r typecheck",
     "typecheck:root": "tsc -p tsconfig.json",
     "typecheck:mobile": "pnpm --filter @anespo/mobile typecheck",
+    "typecheck:web": "pnpm --filter @anespo/web typecheck",
     "check": "pnpm typecheck && pnpm lint",
     "check:mobile": "pnpm --filter @anespo/mobile check",
+    "check:web": "pnpm --filter @anespo/web check",
     "test": "pnpm -r test"
   },
   "devDependencies": {
