@@ -1,1 +1,5 @@
 # Anespo
+
+## License
+
+[MIT](./LICENSE)
