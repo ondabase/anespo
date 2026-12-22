@@ -38,6 +38,7 @@ Run `pnpm check` before declaring any task done.
 - Style with **NativeWind v5** (Tailwind CSS v4) `className` props. Docs: https://www.nativewind.dev/v5/llms-full.txt — v5 differs from v4; don't rely on memory.
 - Theme and tokens live in `src/styles/global.css` (`@theme`), not a `tailwind.config.js`. It is imported once in `src/app/_layout.tsx`.
 - Keep the split Tailwind imports in `global.css`; a single `@import "tailwindcss"` lets React Native Web defaults override utilities.
+- Inter is embedded at build time by the `expo-font` plugin in `app.json`. Android and iOS have separate font lists; keep them in sync. Font changes need a new native build, and Expo Go doesn't include these fonts.
 - Text color doesn't cascade from `View` to `Text`; put text classes on the `Text` itself.
 - `nativewind` and `react-native-css` are pinned to an exact RC pair, and `lightningcss` is pinned to 1.30.1 in the root `pnpm-workspace.yaml` overrides (newer versions fail to deserialize `global.css`). Upgrade them together and re-verify with `pnpm expo start --clear`.
 - `nativewind-env.d.ts` is generated; don't edit it.

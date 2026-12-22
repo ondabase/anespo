@@ -33,6 +33,13 @@ export default config({
   },
   rules: {
     "e18e/prefer-url-canparse": "off",
+    "no-restricted-imports": ["error", {
+      paths: [{
+        name: "react-native",
+        importNames: ["Text"],
+        message: "Import it from @/components/ui/text, which defaults to Inter.",
+      }],
+    }],
     "expo/no-dynamic-env-var": "error",
     "expo/no-env-var-destructuring": "error",
     "expo/prefer-box-shadow": "error",
