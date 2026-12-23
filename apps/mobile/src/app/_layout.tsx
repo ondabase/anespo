@@ -1,7 +1,12 @@
 import "@/styles/global.css"
 
 import { Stack } from "expo-router"
+import { ApiProvider } from "@/lib/trpc"
 
 export default function RootLayout() {
-  return <Stack />
+  return (
+    <ApiProvider>
+      <Stack />
+    </ApiProvider>
+  )
 }

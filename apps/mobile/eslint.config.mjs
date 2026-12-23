@@ -22,7 +22,13 @@ export default config({
   rules: {
     "react-refresh/only-export-components": "off",
     "ts/no-use-before-define": ["off"],
-    "ts/no-restricted-imports": ["error"],
+    "ts/no-restricted-imports": ["error", {
+      patterns: [{
+        group: ["@anespo/api", "@anespo/api/*"],
+        allowTypeImports: true,
+        message: "Server code. Only `import type` is allowed in the mobile app.",
+      }],
+    }],
     "style/jsx-curly-newline": "off",
   },
 }, {

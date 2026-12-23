@@ -43,6 +43,22 @@ Run `pnpm check` before declaring any task done.
 - `nativewind` and `react-native-css` are pinned to an exact RC pair, and `lightningcss` is pinned to 1.30.1 in the root `pnpm-workspace.yaml` overrides (newer versions fail to deserialize `global.css`). Upgrade them together and re-verify with `pnpm expo start --clear`.
 - `nativewind-env.d.ts` is generated; don't edit it.
 
+## Calling the backend
+
+- Use `useTRPC()` from `src/lib/trpc.tsx` with TanStack Query: `const trpc = useTRPC()`, then `useQuery(trpc.health.check.queryOptions())`. `ApiProvider` in the root layout provides both clients.
+- Only `import type` from `@anespo/api`; it is server code.
+- The API URL comes from `EXPO_PUBLIC_API_URL` (see Environment variables). For local development, run `pnpm --filter @anespo/web dev` too.
+- The API sends no CORS headers, so calls from `pnpm web` are blocked by the browser.
+
+## Environment variables
+
+- Copy `.env.example` to `.env` in `apps/mobile/` and fill it in. `.env` is gitignored; list every new variable in `.env.example`.
+- `src/lib/env.ts` is the only file that reads `process.env`. It validates with Zod and throws on launch if a value is missing or invalid. Everything else imports `env` from it.
+- Write `process.env.EXPO_PUBLIC_NAME` out in full there. Expo inlines only that form, not destructuring or brackets.
+- `EXPO_PUBLIC_` values are compiled into the app and readable by anyone. Never put secrets in them.
+- Restart Metro after changing `.env`.
+- Exports and builds succeed even when a variable is missing; the app then crashes on launch. Since `.env` is gitignored, set the variables in EAS for cloud builds.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `pnpm dlx eas-cli@latest <command>`; substitute that for bare `eas` in docs examples.

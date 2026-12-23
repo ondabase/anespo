@@ -1,7 +1,7 @@
 import { View } from "react-native"
 
 import { Text } from "@/components/ui/text"
-import { Button } from "@/components/ui/button"
+import { ApiStatus } from "@/components/api-status"
 
 export default function Index() {
   return (
@@ -10,9 +10,7 @@ export default function Index() {
         Welcome to Anespo.
       </Text>
       <View className="mt-3">
-        <Button>
-          <Text>Button</Text>
-        </Button>
+        <ApiStatus />
       </View>
     </View>
   )

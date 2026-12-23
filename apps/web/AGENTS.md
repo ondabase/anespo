@@ -37,6 +37,7 @@ Run `pnpm check` before declaring any task done.
 ## Conventions
 
 - Routes live in `src/app/`; backend endpoints are Route Handlers (`src/app/api/**/route.ts`). Keep non-route code outside `src/app/`. Import with `@/*` (maps to `src/*`).
+- The API is tRPC, served by `src/app/api/trpc/[trpc]/route.ts`. Routers live in `packages/api/`; add procedures there, not as new Route Handlers.
 - Cache Components is enabled: cache explicitly with `use cache`, and don't export the `runtime` route segment config.
 - Style with Tailwind CSS v4. Theme and tokens live in `src/styles/global.css` (`@theme`), not a `tailwind.config.js`.
 - ESLint uses the shared config plus the Next.js (recommended and Core Web Vitals), React, and `jsx-a11y` rules. Don't add `eslint-config-next`; it overlaps with the shared config.

@@ -1,0 +1,29 @@
+{
+  "name": "@anespo/api",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "imports": {
+    "#src/*": "./src/*.ts"
+  },
+  "exports": {
+    "./root": "./src/root.ts",
+    "./context": "./src/context.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && pnpm lint"
+  },
+  "dependencies": {
+    "@trpc/server": "catalog:",
+    "server-only": "^0.0.1",
+    "superjson": "catalog:"
+  },
+  "devDependencies": {
+    "@anespo/eslint": "workspace:*",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3"
+  }
+}
