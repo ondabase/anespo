@@ -1,0 +1,33 @@
+{
+  "name": "@anespo/logger",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "imports": {
+    "#src/*": "./src/*.ts"
+  },
+  "exports": {
+    "./env": "./src/env.ts",
+    "./logger": "./src/logger.ts",
+    "./request-context": "./src/request-context.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && pnpm lint"
+  },
+  "dependencies": {
+    "@t3-oss/env-core": "catalog:",
+    "pino": "catalog:",
+    "pino-pretty": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@anespo/eslint": "workspace:*",
+    "@anespo/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "^10.17.0",
+    "typescript": "catalog:"
+  }
+}

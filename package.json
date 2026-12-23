@@ -36,6 +36,6 @@
   "devDependencies": {
     "@anespo/eslint": "workspace:*",
     "eslint": "^10.17.0",
-    "typescript": "~6.0.3"
+    "typescript": "catalog:"
   }
 }
